@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Dashboard Factory: 3DEXPERIENCE dashboard widget (UWA widget page).
+  PulseIQ: 3DEXPERIENCE widget (UWA widget page).
   Add this page's HTTPS URL to a dashboard with "Run Your App" (or have the
   platform administrator register it as an additional app). The platform
   provides the `widget` object and the DS modules; see docs/DEPLOYMENT.md.
@@ -9,7 +9,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Dashboard Factory</title>
+    <title>PulseIQ</title>
     <meta name="author" content="BWC Labs" />
     <meta name="description" content="Attribute-driven dashboards on 3DEXPERIENCE federated search." />
     <meta name="version" content="1.1.0" />
@@ -34,10 +34,10 @@
       </widget:preference>
       <!-- The Credentials list (ctx_credentials) is added at start-up with widget.addPreference, once the user's contexts are known. -->
     </widget:preferences>
-    <script defer src="./assets/dashboard-factory.js?v=f2f5522f8b8c"></script>
-    <link rel="stylesheet" href="./assets/dashboard-factory.css?v=1a0d2f48f2e3">
+    <script defer src="./assets/pulseiq.js?v=3bf6b3b0a05f"></script>
+    <link rel="stylesheet" href="./assets/pulseiq.css?v=1a0d2f48f2e3">
   </head>
   <body>
-    <div id="dashboard-factory"></div>
+    <div id="pulseiq"></div>
   </body>
 </html>
