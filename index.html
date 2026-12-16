@@ -1,60 +1,44 @@
-<!DOCTYPE html>
+<!doctype html>
 <!--
-  Executive Dashboard: 3DEXPERIENCE dashboard widget (UWA widget page).
-  Host dist/ on HTTPS and register index.html as an additional app (or add it with Run Your App).
-  The platform provides the `widget` object and the DS modules (WAFData, i3DXCompassServices, PlatformAPI).
+  PulseIQ: 3DEXPERIENCE widget (UWA widget page).
+  Add this page's HTTPS URL to a dashboard with "Run Your App" (or have the
+  platform administrator register it as an additional app). The platform
+  provides the `widget` object and the DS modules; see docs/DEPLOYMENT.md.
 -->
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:widget="http://www.netvibes.com/ns/" lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Executive Dashboard</title>
-
-  <!-- ===== 3DDashboard widget metadata (read by the platform when the widget is added) ===== -->
-  <meta name="author" content="BrainWave">
-  <meta name="description" content="Unified executive dashboard: 3DEXPERIENCE, Zoho and Microsoft KPIs in one widget">
-  <meta name="version" content="1.0.0">
-  <meta name="apiVersion" content="1.3">
-  <meta name="autoRefresh" content="0">
-  <meta name="debugMode" content="false">
-  <meta name="strictMode" content="false">
-
-  <!-- ===== Widget preferences: editable by the user in the widget's "Properties" panel ===== -->
-  <widget:preferences>
-    <widget:preference name="apiUrl" type="text" label="Backend URL" defaultValue="" />
-    <widget:preference name="defaultTab" type="list" label="Default tab" defaultValue="overview">
-      <widget:option value="overview" label="Overview" />
-      <widget:option value="financials" label="Financials" />
-      <widget:option value="pipeline" label="Pipeline" />
-      <widget:option value="delivery" label="Delivery &amp; Capacity" />
-      <widget:option value="customers" label="Customers" />
-    </widget:preference>
-    <widget:preference name="defaultPeriod" type="list" label="Default period" defaultValue="FY2026">
-      <widget:option value="FY2026" label="FY 2026" />
-      <widget:option value="Q1" label="Q1 2026" />
-      <widget:option value="Q2" label="Q2 2026" />
-      <widget:option value="Q3" label="Q3 2026" />
-      <widget:option value="Q4" label="Q4 2026" />
-    </widget:preference>
-    <widget:preference name="defaultRegion" type="list" label="Default region" defaultValue="All">
-      <widget:option value="All" label="All" />
-      <widget:option value="India" label="India" />
-      <widget:option value="EMEA" label="EMEA" />
-      <widget:option value="Americas" label="Americas" />
-      <widget:option value="APAC" label="APAC" />
-    </widget:preference>
-    <!-- The Credentials list (ctx_credentials) is added at start-up with widget.addPreference, once the user's contexts are known. -->
-    <widget:preference name="refreshMinutes" type="list" label="Auto refresh" defaultValue="15">
-      <widget:option value="0" label="Off" />
-      <widget:option value="5" label="Every 5 minutes" />
-      <widget:option value="15" label="Every 15 minutes" />
-      <widget:option value="30" label="Every 30 minutes" />
-    </widget:preference>
-  </widget:preferences>
-  <script defer src="./assets/exec-dashboard.js?v=aeef658c85a5"></script>
-  <link rel="stylesheet" href="./assets/exec-dashboard.css?v=877ea270c4c2">
-</head>
-<body>
-  <div id="app"></div>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PulseIQ</title>
+    <meta name="author" content="BWC Labs" />
+    <meta name="description" content="Attribute-driven dashboards on 3DEXPERIENCE federated search." />
+    <meta name="version" content="1.1.0" />
+    <meta name="apiVersion" content="1.3" />
+    <meta name="debugMode" content="false" />
+    <meta name="strictMode" content="false" />
+    <meta name="autoRefresh" content="0" />
+    <widget:preferences>
+      <!-- Widget state (views, set-up choices, columns) as one JSON value, scoped by tenant, user and context. -->
+      <widget:preference type="hidden" name="df_prefs" defaultValue="{}" />
+      <!-- The view opened on start-up. Saved dashboards are added to this list at run time (widget.addPreference). -->
+      <widget:preference type="list" name="df_default_view" label="Default view" defaultValue="activity">
+        <widget:option label="My Activity" value="activity" />
+        <widget:option label="Overview (all types)" value="overview" />
+        <widget:option label="Home" value="home" />
+        <widget:option label="Project Schedule" value="schedule" />
+        <widget:option label="Project Tracker" value="tracker" />
+        <widget:option label="RFQ &amp; APQP" value="rfq" />
+        <widget:option label="Open Change Actions" value="preset:changes" />
+        <widget:option label="Engineering Release Status" value="preset:release" />
+        <widget:option label="My Open Issues" value="preset:myissues" />
+        <widget:option label="Risks to Watch" value="preset:risks" />
+      </widget:preference>
+      <!-- The Credentials list (ctx_credentials) is added at start-up with widget.addPreference, once the user's contexts are known. -->
+    </widget:preferences>
+    <script defer src="./assets/pulseiq.js?v=34eaf738b35f"></script>
+    <link rel="stylesheet" href="./assets/pulseiq.css?v=59bead32cac7">
+  </head>
+  <body>
+    <div id="pulseiq"></div>
+  </body>
 </html>
