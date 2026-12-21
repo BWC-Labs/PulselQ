@@ -41,12 +41,6 @@
       <widget:option value="last30" label="Last 30 days" />
     </widget:preference>
     <!-- The Credentials list (ctx_credentials) is added at start-up with widget.addPreference, once the user's contexts are known. -->
-    <widget:preference name="msClientId" type="text" label="Microsoft app (client) ID" defaultValue="" />
-    <widget:preference name="msAuthority" type="list" label="Microsoft sign-in" defaultValue="consumers">
-      <widget:option value="consumers" label="Personal account (outlook.com)" />
-      <widget:option value="organizations" label="Work account" />
-      <widget:option value="common" label="Personal or work account" />
-    </widget:preference>
     <widget:preference name="refreshMinutes" type="list" label="Auto refresh" defaultValue="0">
       <widget:option value="0" label="Off" />
       <widget:option value="5" label="Every 5 minutes" />
@@ -54,8 +48,8 @@
       <widget:option value="30" label="Every 30 minutes" />
     </widget:preference>
   </widget:preferences>
-  <script defer src="./assets/exec-dashboard.js?v=d90409450f4b"></script>
-  <link rel="stylesheet" href="./assets/exec-dashboard.css?v=06f2ed64d21a">
+  <script defer src="./assets/exec-dashboard.js?v=7e8cf401d9fd"></script>
+  <link rel="stylesheet" href="./assets/exec-dashboard.css?v=d2036a35f930">
 </head>
 <body>
   <div id="app"></div>
